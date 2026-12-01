@@ -45,7 +45,7 @@ body#jenkins {
   background-attachment: scroll, fixed, fixed, fixed;
   min-height: 100vh;
   position: relative;
-  padding-bottom: 150px;          /* miejsce na skarbiec pod stopką */
+  padding-bottom: 220px;          /* miejsce na skarbiec i Alfreda pod stopką */
 }
 body#jenkins::after {               /* skarbiec */
   content: "";
@@ -147,29 +147,29 @@ h1, .jenkins-app-bar h1 {
 /* --- dymek Alfreda z żartami --- */
 .bc-alfred {
   position: fixed; right: 16px; bottom: 16px; z-index: 50;
-  display: flex; align-items: center; gap: 12px; max-width: min(340px, calc(100vw - 32px));
+  display: flex; align-items: center; gap: 22px; max-width: min(680px, calc(100vw - 32px));
 }
 .bc-alfred__face {
-  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  flex: none; width: 104px; height: 104px; border-radius: 50%;
   object-fit: cover; object-position: 59% 28%;
-  border: 3px solid var(--bc-gold); background: #000; cursor: pointer;
-  box-shadow: 0 0 0 3px #000, 0 0 22px rgba(245,215,122,.6);
+  border: 5px solid var(--bc-gold); background: #000; cursor: pointer;
+  box-shadow: 0 0 0 5px #000, 0 0 36px rgba(245,215,122,.6);
 }
 .bc-alfred__bubble {
-  position: relative; padding: 12px 34px 12px 14px; border-radius: 14px;
+  position: relative; padding: 22px 60px 22px 26px; border-radius: 24px;
   background: #fffbe9; color: #1b1406;
-  font: 500 .82rem/1.4 Georgia, "Times New Roman", serif;
-  border: 2px solid #1b1406; box-shadow: 4px 4px 0 var(--bc-gold);
+  font: 500 1.6rem/1.4 Georgia, "Times New Roman", serif;
+  border: 3px solid #1b1406; box-shadow: 8px 8px 0 var(--bc-gold);
   animation: bc-pop .35s cubic-bezier(.2,1.6,.4,1);
 }
 .bc-alfred__bubble::after {
-  content: ""; position: absolute; right: -12px; top: 50%; margin-top: -8px;
-  border: 8px solid transparent; border-left: 12px solid #1b1406;
+  content: ""; position: absolute; right: -24px; top: 50%; margin-top: -15px;
+  border: 15px solid transparent; border-left: 24px solid #1b1406;
 }
-.bc-alfred__bubble b { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #8a6512; margin-bottom: 2px; }
+.bc-alfred__bubble b { display: block; font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; color: #8a6512; margin-bottom: 6px; }
 .bc-alfred__close {
-  position: absolute; top: 4px; right: 6px; border: 0; background: none;
-  color: #8a6512; font-size: 1.1rem; cursor: pointer; line-height: 1;
+  position: absolute; top: 10px; right: 14px; border: 0; background: none;
+  color: #8a6512; font-size: 2rem; cursor: pointer; line-height: 1;
 }
 .bc-alfred--hidden .bc-alfred__bubble { display: none; }
 @keyframes bc-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -189,7 +189,7 @@ h1, .jenkins-app-bar h1 {
   100% { transform: translate(-50%,-80%) scale(1) rotate(0); opacity: 0; }
 }
 
-@media (max-width: 700px) { .bc-alfred__bubble { font-size: .8rem; } .bc-alfred__face { width: 52px; height: 52px; } }
+@media (max-width: 700px) { .bc-alfred__bubble { font-size: 1.05rem; padding: 14px 40px 14px 16px; } .bc-alfred__face { width: 72px; height: 72px; } }
 @media (prefers-reduced-motion: reduce) {
   .bc-bat, .bc-pow, .bc-alfred__bubble { animation: none !important; }
   .bc-bat { display: none; }
