@@ -6,26 +6,30 @@
   var FALLBACK = BASE + "alfred.svg";
 
   var JOKES = [
-    "Święte sztabki, paniczu! Wypolerowałem cały skarbiec — build błyszczy jeszcze bardziej.",
-    "Pipeline zielony. Pozwoliłem sobie podać herbatę wprost do kolejki buildów.",
-    "Kolejka pusta, executory wolne. Zupełnie jak Gotham w niedzielę o piątej rano.",
-    "BIFF! BAM! Zielony build! Proszę wybaczyć, znów oglądałem stare kroniki filmowe.",
-    "Gdyby Joker wiedział, ile złota trzymamy pod dworem, śmiałby się jeszcze głośniej.",
-    "Heap ustawiony na dwa gigabajty, paniczu. Skarbca na szczęście nikt nie ogranicza.",
-    "Święty Garbage Collectorze! Pauza poniżej 200 milisekund — rekord jaskini!",
-    "Nietoperze nakarmione, dublony ułożone, build w kolejce. Uwielbiam tę pracę.",
-    "Czerwony build? Spokojnie, paniczu. Każdy bohater miewa gorszy wieczór.",
-    "Mam jedną zasadę: nie deployujemy w piątek po zmroku. Wtedy ma pan nocną zmianę.",
-    "Zaparzyłem Earl Grey, wyrównałem stosy monet i zrestartowałem kontroler. Kolejność przypadkowa.",
-    "Ktoś znów zostawił pelerynę na serwerze. Przewiesiłem ją na wieszak obok agenta.",
-    "Wtyczek do aktualizacji: trzydzieści dwie. Zanotowałem to w kajeciku, zaraz pod listą złoczyńców.",
-    "KAPOW! Logi GC rotują się co dwadzieścia megabajtów. Porządek to podstawa, paniczu.",
-    "Święta rotacjo buildów! Stare artefakty przeniosłem do piwnicy… tej niższej piwnicy.",
-    "Pingwin pytał o hasło do Jenkinsa. Podałem mu przepis na zupę rybną.",
-    "Paniczu, Batmobil zatankowany, a executor numer dwa nadal wolny. Mogę go wypożyczyć?",
-    "Zapewniam, że złoto w jaskini jest w pełni zbackupowane. Dwa razy. W sejfie.",
-    "ZOWIE! Strona załadowała się szybciej niż Riddler wymyśla zagadki.",
-    "Ostatnią plamę z Jenkinsfile'a usunąłem jedwabną chusteczką. Wyprasowaną, rzecz jasna."
+    "Święte sztabki, paniczu Patryku! Wypolerowałem cały skarbiec — złoto błyszczy jaśniej niż zielony build.",
+    "Paniczu Patryku, przeliczyłem dublony w zachodniej grocie. Zabrakło mi liczb, więc zacząłem od nowa. Z przyjemnością.",
+    "Pipeline zielony, paniczu Patryku. Herbatę podałem w filiżance z czystego złota — srebrne są w praniu.",
+    "BIFF! BAM! Kolejna skrzynia klejnotów odkryta pod stalaktytem numer siedem! Paniczu Patryku, to już czternasta w tym tygodniu.",
+    "Gdyby Joker wiedział, ile złota trzyma panicz Patryk pod dworem, przestałby się śmiać i zaczął liczyć.",
+    "Heap ustawiony na dwa gigabajty, paniczu Patryku. Fortuny panicza na szczęście nic nie ogranicza.",
+    "Święty Garbage Collectorze! Pauza poniżej 200 ms — szybciej niż panicz Patryk zarabia kolejny milion.",
+    "Nietoperze nakarmione kawiorem, monety ułożone w piramidy, build w kolejce. Uwielbiam służyć tak zamożnemu domowi, paniczu Patryku.",
+    "Czerwony build? Spokojnie, paniczu Patryku. Z takim majątkiem kupimy sobie nowy, zielony.",
+    "Paniczu Patryku, bank dzwonił, że skończył im się sejf. Zaproponowałem, że pożyczymy im kawałek jaskini.",
+    "Zaparzyłem Earl Grey, odkurzyłem sztabki i zrestartowałem kontroler. Sztabek było więcej, paniczu Patryku.",
+    "Pingwin znów pytał o hasło do skarbca. Dałem mu złotą monetę na otarcie łez — paniczowi Patrykowi i tak nie ubędzie.",
+    "KAPOW! Wtyczek do aktualizacji: trzydzieści dwie. Diamentów w szufladzie: nie zdążyłem policzyć, paniczu Patryku.",
+    "Święta rotacjo buildów! Stare artefakty przeniosłem do piwnicy… tej ze złotymi ścianami, paniczu Patryku.",
+    "Paniczu Patryku, Batmobil zatankowany. Bak ma pozłacany — pozwoliłem sobie na drobny luksus.",
+    "Zapewniam, że skarbiec jest zbackupowany, paniczu Patryku. Dwa razy. W drugim skarbcu. Z diamentowymi drzwiami.",
+    "ZOWIE! Strona załadowała się szybciej, niż rosną odsetki na kontach panicza Patryka. Prawie.",
+    "Ostatnią plamę z Jenkinsfile'a usunąłem jedwabną chusteczką haftowaną złotą nicią, paniczu Patryku.",
+    "Paniczu Patryku, Riddler zadał mi zagadkę: co ma tysiąc kluczy i żadnych zamków? Odpowiedziałem: kolekcja Rolexów panicza.",
+    "Mam jedną zasadę, paniczu Patryku: nie deployujemy w piątek po zmroku. Wtedy liczymy złoto.",
+    "WHAM! Rubiny posegregowane kolorami, szmaragdy alfabetycznie. Porządek w skarbcu to podstawa, paniczu Patryku.",
+    "Kolejka pusta, executory wolne. Idealny moment, paniczu Patryku, żeby przejść się po jaskini i popodziwiać nasze bogactwo.",
+    "Paniczu Patryku, kupiłem nowy odkurzacz do jaskini. Ze złota, oczywiście — stary nie pasował do wystroju.",
+    "Proszę się nie martwić awarią, paniczu Patryku. W najgorszym razie kupimy całe centrum danych. I bank obok, na wszelki wypadek."
   ];
   var SOUNDS = ["POW!", "BAM!", "ZAP!", "KAPOW!", "BIFF!", "WHAM!", "ZOWIE!", "SOCK!", "BONK!"];
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,19 +50,19 @@
     b.className = "bc-brand jenkins-mobile-hide";
     b.innerHTML = "<b>Alfred Pennyworth</b><small>lokaj jaskini · do usług</small>";
     if (label) label.replaceWith(b); else logo.appendChild(b);
-    logo.title = "Alfred — zawsze do usług, paniczu";
+    logo.title = "Alfred — zawsze do usług, paniczu Patryku";
   }
 
   /* 2. Teksty */
   function texts() {
     document.title = document.title.replace(/Jenkins/g, "Jaskinia");
     var h = document.querySelector(".empty-state-block h1");
-    if (h) h.textContent = "Witaj w jaskini, paniczu!";
+    if (h) h.textContent = "Witaj w skarbcu, paniczu Patryku!";
     var f = document.querySelector(".page-footer__flex-row");
     if (f && !f.querySelector(".bc-footer-note")) {
       var n = document.createElement("div");
       n.className = "bc-footer-note";
-      n.textContent = "Skarbiec pod dworem · obsługa: A. Pennyworth, lokaj";
+      n.textContent = "Skarbiec panicza Patryka · obsługa: A. Pennyworth, lokaj";
       f.prepend(n);
     }
   }
@@ -70,7 +74,7 @@
     box.className = "bc-alfred";
     if (store("bc-alfred-hidden") === "1") box.classList.add("bc-alfred--hidden");
     box.innerHTML =
-      '<div class="bc-alfred__bubble" role="status" aria-live="polite"><b>Alfred mówi:</b><span></span>' +
+      '<div class="bc-alfred__bubble" role="status" aria-live="polite"><b>Alfred do panicza Patryka:</b><span></span>' +
       '<button class="bc-alfred__close" type="button" aria-label="Schowaj dymek">×</button></div>' +
       '<img class="bc-alfred__face" alt="Alfred Pennyworth — kliknij po kolejny żart">';
     document.body.appendChild(box);
