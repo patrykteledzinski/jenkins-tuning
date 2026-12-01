@@ -12,7 +12,8 @@ Repozytorium poświęcone optymalizacji i strojeniu Jenkinsa — wydajność, st
 
 ## Struktura
 
-> Struktura będzie rosła w trakcie prac.
+- `systemd/` — drop-in z flagami JVM dla `jenkins.service`
+- `docs/` — dziennik zmian i pomiarów (po polsku)
 
 ## Licencja
 
