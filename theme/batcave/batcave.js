@@ -55,7 +55,108 @@
     "Policzyłem pieniądze panicza trzy razy. Za każdym razem wychodziło więcej. Chyba rosną od patrzenia.",
     "KAPOW! Inwestycja w dobre wtyczki zwróciła się tysiąckrotnie, paniczu{N}. Jak wszystko, czego panicz dotknie.",
     "Paniczu{N}, piwnica na wino zamieniła się w piwnicę na złoto. Wino przeniosłem do piwnicy na diamenty.",
-    "Moja pensja wypłacana jest w złotych monetach, paniczu{N}. Dlatego zawsze się uśmiecham, nosząc tacę."
+    "Moja pensja wypłacana jest w złotych monetach, paniczu{N}. Dlatego zawsze się uśmiecham, nosząc tacę.",
+    "Święte dukaty, paniczu{N}! Skarbiec znowu się przepełnił. Musiałem dobudować skarbiec do skarbca.",
+    "Święty sejfie! Szyfr ma już czternaście cyfr, paniczu{N}, bo przy dwunastu nie mieściło się saldo.",
+    "Święte sztabki na sterydach! Złoto tak urosło, że zasłoniło mi widok na Batmobil, paniczu{N}.",
+    "Święta dywidendo! Akcje panicza wzrosły szybciej, niż Joker zdążył dokończyć dowcip.",
+    "Święty skarbcu Gotham! Panicz ma więcej monet niż Gotham ma kałuż po deszczu.",
+    "Święte obligacje! Paniczu{N}, procent składany złożył się tak mocno, że trzeba go było rozprasować.",
+    "Święta inflacjo! Ach nie, przepraszam, paniczu{N} — to tylko zysk tak hałasuje.",
+    "Święty bilansie! Zgadza się co do grosza, paniczu{N}. A groszy mamy siedemnaście ton.",
+    "Święta lokato! Bank wypłacił paniczowi odsetki w ciężarówkach. Kierowcy proszą o herbatę.",
+    "Święte diamenty! Paniczu{N}, jeden był tak duży, że użyłem go jako przycisku do papieru. Papier też ze złota.",
+    "Joker próbował obrabować skarbiec, paniczu{N}. Wyszedł po trzech dniach — zgubił się między stosami złota.",
+    "Pingwin zaproponował wspólny interes, paniczu{N}. Odmówiłem — jego parasolka nie pomieściłaby naszych zysków.",
+    "Człowiek-Zagadka pyta: co rośnie, choć nikt tego nie podlewa? Odpowiedziałem: majątek panicza.",
+    "Kobieta-Kot zajrzała do skarbca, paniczu{N}. Zamiast kraść — poprosiła o oprowadzanie z przewodnikiem.",
+    "Dwie Twarze rzucił monetą, czy nas obrabować, paniczu{N}. Wypadł orzeł. Monetę mu podarowałem — mamy ich miliony.",
+    "Pan Freeze chciał zamrozić aktywa panicza. Niestety dla niego, złoto nie zamarza, paniczu{N}.",
+    "Szalony Kapelusznik zażądał tylko kapelusza wypełnionego złotem. Dałem mu dwa, paniczu{N}. Z nadwyżki.",
+    "Trujący Bluszcz chciała obrosnąć skarbiec, paniczu{N}. Złote pnącza wyglądają teraz zachwycająco.",
+    "Killer Croc wypłynął w kanale pod jaskinią, paniczu{N}. Znalazł tam tylko nasze drobne. Odpłynął bogatszy.",
+    "Strach na Wróble próbował nas przestraszyć, paniczu{N}. Ale co może przestraszyć kogoś, kto ma tyle złota?",
+    "Joker podłożył bombę śmiechu w skarbcu, paniczu{N}. Wybuchła konfetti z banknotów. Posprzątałem z uśmiechem.",
+    "Pingwin ma kolekcję parasoli, paniczu{N}. Panicz ma kolekcję pingwinów. Ze złota. Naturalnej wielkości.",
+    "Człowiek-Zagadka ukrył zagadkę w naszym Jenkinsfile, paniczu{N}. Odpowiedź brzmiała: bogactwo. Jak zawsze.",
+    "Dwie Twarze zapytał, która strona monety jest lepsza, paniczu{N}. Odpowiedziałem: obie, jeśli są ze złota.",
+    "Złoczyńcy z całego Gotham złożyli się na wspólny skok, paniczu{N}. Zebrali tyle, ile panicz wydaje na herbatę.",
+    "POW! Kolejny milion na koncie, paniczu{N}! Wybaczy pan, że wykrzyknąłem — to z radości.",
+    "BAM! Skrzynia ze złotem spadła mi na stopę, paniczu{N}. Nie bolało. Bogactwo nie boli.",
+    "KAPOW! Monety same wskoczyły do skarbonki, paniczu{N}. Wiedzą, gdzie jest ich miejsce.",
+    "ZOWIE! Inwestycja panicza wystrzeliła w górę jak Batsygnał nad Gotham.",
+    "WHAM! Bankomat w jaskini wydał ostatnią wypłatę i poprosił o emeryturę, paniczu{N}.",
+    "BIFF! Sztabka trafiła w kalkulator. Kalkulator przeprosił za zaniżanie wyników, paniczu{N}.",
+    "SOCK! Saldo panicza uderzyło w sufit bankowego systemu. Bank dobudowuje piętro, paniczu{N}.",
+    "ZAP! Prąd w jaskini idzie dziś na liczarkę do banknotów, paniczu{N}. Pracuje od świtu.",
+    "BONK! Moneta spadła ze sklepienia prosto do mojej herbaty. Teraz to herbata z dodatkiem złota, paniczu{N}.",
+    "THWACK! Zamknąłem sejf z takim rozmachem, że wypadły z niego trzy diamenty. Zebrane i wypolerowane, paniczu{N}.",
+    "CRASH! Półka z rubinami nie wytrzymała, paniczu{N}. Zamówiłem nową, ze stali z domieszką platyny.",
+    "ZLONK! Złota rybka wyskoczyła z akwarium, paniczu{N}. Wróciła, gdy zobaczyła, że w wodzie leżą dukaty.",
+    "Paniczu{N}, Batmobil ma nowe felgi. Złote, oczywiście. Ze specjalną powłoką przeciw zazdrości.",
+    "Zamówiłem do Bat-pasa nowy schowek, paniczu{N}. Na drobne. Mieści tylko pół miliona.",
+    "Batsygnał świeci dziś na złoto, paniczu{N}. Komisarz pytał, czy to wezwanie, czy wyciąg z konta.",
+    "Paniczu{N}, wymieniłem liny w jaskini na złote łańcuchy. Zjeżdżanie jest teraz dużo bardziej eleganckie.",
+    "Bat-komputer zgłosił przepełnienie pamięci, paniczu{N}. Próbował policzyć nasze złoto.",
+    "Paniczu{N}, nietoperze w jaskini nauczyły się liczyć monety. Biorą wynagrodzenie w owocach i komplementach.",
+    "Kupiłem paniczowi nowy Bat-szlafrok, paniczu{N}. Kieszenie mają podwójne dno — na wypadek nadmiaru gotówki.",
+    "Bat-łódź zatankowana, paniczu{N}. Kotwica wykonana z jednej sztabki. Ciężka, ale dystyngowana.",
+    "Paniczu{N}, zamontowałem w jaskini schody ruchome ze złota. Bo windą jeździ się dziś zbyt pospolicie.",
+    "Bat-komputer zapytał, czy może dostać podwyżkę, paniczu{N}. Dałem mu dodatkowy gigabajt i złotą obudowę.",
+    "Wodospad w jaskini płynie dziś szczególnie ładnie, paniczu{N}. To pewnie od monet wrzucanych na szczęście.",
+    "Paniczu{N}, pod jaskinią odkryłem drugą jaskinię. Też pełną złota. Chyba odziedziczył pan po kimś jaskinię.",
+    "Batmobil przejechał po kałuży i ochlapał ulicę monetami, paniczu{N}. Mieszkańcy Gotham dziękują.",
+    "Bat-radar wykrył skarb w promieniu trzech kilometrów, paniczu{N}. To ten, na którym właśnie stoimy.",
+    "Build zielony, paniczu{N}! Zielony jak dolary. Przypadek? Nie sądzę.",
+    "Paniczu{N}, każdy udany build to kolejna złota moneta w skarbcu. Mamy dziś dobry dzień.",
+    "Pipeline przeszedł wszystkie testy, paniczu{N}. Jak panicz przez życie: bezbłędnie i w złocie.",
+    "Kolejka buildów pusta, paniczu{N}. Executory wypoczywają na złotych leżakach.",
+    "Paniczu{N}, skonfigurowałem Jenkinsa tak, by każdy artefakt był wykuty w złocie. Tylko metaforycznie, niestety.",
+    "Logi GC zrotowane, paniczu{N}. Gdyby tylko złoto rotowało się tak szybko jak logi — mielibyśmy go jeszcze więcej.",
+    "Jenkins zapytał, czy może przechowywać artefakty w skarbcu, paniczu{N}. Zgodziłem się, ale tylko te zielone.",
+    "Wtyczki zaktualizowane, paniczu{N}. Każda dostała złotą wizytówkę na powitanie.",
+    "Paniczu{N}, restart kontrolera zajął czterdzieści siedem sekund. Wystarczyło, żeby przeliczyć jedną szufladę dukatów.",
+    "Czerwony build, paniczu{N}? Nic straconego. Złoto też najpierw trzeba przetopić.",
+    "Paniczu{N}, agent Jenkinsa poprosił o wypłatę w złocie. Jest z nami od rana i już chce awansu.",
+    "Testy przeszły, paniczu{N}. Wszystkie. Przekupiłem je sztabką? Ależ skąd. One po prostu wiedzą, dla kogo pracują.",
+    "Heap Jenkinsa: dwa gigabajty. Skarbiec panicza: wartość niepoliczalna, paniczu{N}. Zostawię heap w spokoju.",
+    "Paniczu{N}, Jenkinsfile był tak elegancki, że oprawiłem go w złotą ramkę.",
+    "Wdrożenie przebiegło gładko, paniczu{N}. Gładko jak polerowana sztabka.",
+    "Paniczu{N}, executor numer jeden i executor numer dwa pokłócili się, który pierwszy zbuduje fortunę. Remis.",
+    "Monitoring pokazuje stabilne obciążenie, paniczu{N}. Jedyne, co tu rośnie bez kontroli, to majątek panicza.",
+    "Paniczu{N}, cron uruchamia się co godzinę. Co godzinę też przybywa nam złota. Synchronizacja doskonała.",
+    "Kopia zapasowa ukończona, paniczu{N}. Złota kopii nie robię — mamy go i tak za dużo.",
+    "Paniczu{N}, każdy commit podpisuję złotym piórem. Tak wypada w tym domu.",
+    "Paniczu{N}, odkurzyłem dziś sto czterdzieści sztabek. Każda podziękowała mi błyskiem.",
+    "Herbata podana, paniczu{N}. Cukier w kostkach, łyżeczka ze złota, filiżanka z porcelany wartej jak mała wyspa.",
+    "Paniczu{N}, wyprasowałem banknoty, by leżały prosto. Krzywy banknot w tym domu to plama na honorze.",
+    "Zamówiłem na kolację homara, paniczu{N}. Wydawał się zaskoczony, że płacimy złotem.",
+    "Paniczu{N}, ogrodnik pyta, czy przyciąć złote drzewko. Ma już dukaty zamiast liści.",
+    "Szofer przyprowadził limuzynę, paniczu{N}. Bagażnik pełny złota — na wypadek nagłego zakupu.",
+    "Paniczu{N}, wypolerowałem sztućce, monety i panicza buty. W butach też odbija się złoto.",
+    "Mam dziś wolny wieczór, paniczu{N}. Spędzę go na liczeniu pańskich pieniędzy. To moje hobby.",
+    "Paniczu{N}, odebrałem pocztę. Trzy listy z banków, dwa z prośbą o radę, jeden z prośbą o pożyczkę.",
+    "Zakupy zrobione, paniczu{N}. Sprzedawca zemdlał przy płaceniu. Ocuciłem go dukatem.",
+    "Paniczu{N}, wymieniłem dzwonki w dworze na złote. Teraz każdy gość brzmi jak bankier.",
+    "Gosposia zgubiła pierścionek, paniczu{N}. Dałem jej garść innych z szuflady. Nie zauważyła różnicy.",
+    "Paniczu{N}, sprzątając pod kanapą znalazłem dwa miliony. Odłożyłem do szuflady na drobne.",
+    "Kominek w dworze grzeje dziś wyjątkowo, paniczu{N}. Polana z drzewa sandałowego. Pieniądze grzeją bardziej.",
+    "Paniczu{N}, dworskie zegary wybiły północ. Każda godzina tutaj to kolejny procent.",
+    "Lokaj z sąsiedniej rezydencji pytał, ile zarabiam, paniczu{N}. Powiedziałem, że wystarczająco, by mieć własnego lokaja.",
+    "Paniczu{N}, poprawiłem obrazy w galerii. Rembrandt wisiał krzywo. Wybaczyłem mu, w końcu jest bezcenny.",
+    "Podałem kolację na złotej zastawie, paniczu{N}. Srebrna jest na co dzień, ale dziś mamy dobry humor.",
+    "Paniczu{N}, zrobiłem inwentaryzację skarbca. Zajęło to trzy dni i dwanaście filiżanek herbaty.",
+    "Sprawdziłem prognozę, paniczu{N}: na rynkach słonecznie, w skarbcu złoto, w jaskini wilgotno. Wszystko po staremu.",
+    "Pieniądze szczęścia nie dają, paniczu{N}. Ale za to dają złote łyżeczki, a to już coś.",
+    "Mówią, że czas to pieniądz, paniczu{N}. W takim razie panicz ma go więcej niż ktokolwiek w Gotham.",
+    "Paniczu{N}, mądry człowiek oszczędza. Bogaty człowiek ma lokaja, który oszczędza za niego.",
+    "Grosz do grosza, a będzie kokosza, paniczu{N}. U nas kokosza już dawno zniosła złote jaja.",
+    "Paniczu{N}, bogactwo to nie tylko złoto. To także diamenty, rubiny, szmaragdy i dobra herbata.",
+    "Nie wszystko złoto, co się świeci, paniczu{N}. Ale u nas świeci się wyłącznie złoto. Sprawdziłem.",
+    "Paniczu{N}, prawdziwy dżentelmen nie liczy pieniędzy. Od tego ma mnie. I dwóch księgowych.",
+    "Pieniądz rodzi pieniądz, paniczu{N}. W skarbcu panicza mamy już całą rodzinę wielopokoleniową.",
+    "Paniczu{N}, bogactwo zobowiązuje. Dlatego zobowiązałem się wypolerować je do połysku.",
+    "Kto ma złoto, ten ma spokój, paniczu{N}. A kto ma Alfreda, ten ma jeszcze herbatę do złota."
   ];
   var SOUNDS = ["POW!", "BAM!", "ZAP!", "KAPOW!", "BIFF!", "WHAM!", "ZOWIE!", "SOCK!", "BONK!"];
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,6 +167,39 @@
   /* Imię w wołaczu podaje użytkownik; trzymane tylko w jego przeglądarce */
   function name() { return (store("bc-name") || "").trim(); }
   function addr() { return "paniczu" + (name() ? " " + name() : ""); }
+
+  /* Głos Alfreda: synteza mowy przeglądarki, domyślnie WYŁĄCZONA */
+  var synth = window.speechSynthesis;
+  function voiceOn() { return store("bc-voice") === "1"; }
+  function plVoices() {
+    if (!synth) return [];
+    return synth.getVoices().filter(function (v) { return /^pl/i.test(v.lang); });
+  }
+  function pickVoice() {
+    if (!synth) return null;
+    var all = synth.getVoices(), want = store("bc-voice-name");
+    var v = want && all.find(function (x) { return x.name === want; });
+    if (v) return v;
+    var pl = plVoices();
+    return pl.find(function (x) { return /krzysztof|marek|adam|jacek|zbigniew|male|mężczy/i.test(x.name); })
+        || pl.find(function (x) { return /google/i.test(x.name); })
+        || pl[0] || null;
+  }
+  var pending = null;
+  function speak(text, force) {
+    if (!synth || (!voiceOn() && !force)) return;
+    var ua = navigator.userActivation;
+    if (ua && !ua.hasBeenActive) { pending = text; return; }   /* przeglądarka wymaga kliknięcia */
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/—/g, ","));
+    var v = pickVoice(); if (v) u.voice = v;
+    u.lang = (v && v.lang) || "pl-PL";
+    u.pitch = .72; u.rate = .9; u.volume = 1;     /* niżej i wolniej: dystyngowany lokaj */
+    synth.speak(u);
+  }
+  ["pointerdown", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (pending && voiceOn()) { var t = pending; pending = null; setTimeout(function () { speak(t); }, 50); } }, true);
+  });
   function withFallback(img) { img.onerror = function () { img.onerror = null; img.src = FALLBACK; }; img.src = PHOTO; }
 
   /* 1. Logo: Alfred Pennyworth */
@@ -105,7 +239,7 @@
     box.className = "bc-alfred";
     if (store("bc-alfred-hidden") === "1") box.classList.add("bc-alfred--hidden");
     box.innerHTML =
-      '<div class="bc-alfred__bubble" role="status" aria-live="polite"><b>Alfred mówi:</b><span></span><form class="bc-alfred__ask" hidden><label>Jak mam się do pana zwracać? Proszę podać imię w wołaczu.</label><div><input name="n" maxlength="30" placeholder="np. Tomaszu" autocomplete="off"><button type="submit">Zapisz</button></div></form><button class="bc-alfred__rename" type="button" title="Zmień imię" aria-label="Zmień imię">✎</button>' +
+      '<div class="bc-alfred__bubble" role="status" aria-live="polite"><b>Alfred mówi:</b><span></span><form class="bc-alfred__ask" hidden><label>Jak mam się do pana zwracać? Proszę podać imię w wołaczu.</label><div><input name="n" maxlength="30" placeholder="np. Tomaszu" autocomplete="off"><button type="submit">Zapisz</button></div><label class="bc-alfred__vl">Głos Alfreda:</label><div><select name="v"></select><button type="button" class="bc-alfred__test">▶ Próba</button></div></form><button class="bc-alfred__rename" type="button" title="Zmień imię i głos" aria-label="Ustawienia Alfreda">✎</button><button class="bc-alfred__voice" type="button"></button>' +
       '<button class="bc-alfred__close" type="button" aria-label="Schowaj dymek">×</button></div>' +
       '<img class="bc-alfred__face" alt="Alfred Pennyworth — kliknij po kolejny żart">';
     document.body.appendChild(box);
@@ -115,6 +249,7 @@
     function next() {
       var i; do { i = Math.floor(Math.random() * JOKES.length); } while (i === last && JOKES.length > 1);
       last = i; span.textContent = JOKES[i].replace(/\{N\}/g, name() ? " " + name() : "");
+      speak(span.textContent);
       bubble.style.animation = "none"; void bubble.offsetWidth; bubble.style.animation = "";
     }
     withFallback(box.querySelector(".bc-alfred__face"));
@@ -122,7 +257,7 @@
       store("bc-alfred-hidden", "0"); say(); goldRain(40);
     });
     box.querySelector(".bc-alfred__close").addEventListener("click", function () {
-      box.classList.add("bc-alfred--hidden"); store("bc-alfred-hidden", "1");
+      box.classList.add("bc-alfred--hidden"); store("bc-alfred-hidden", "1"); if (synth) synth.cancel();
     });
     var timer;
     function say() {
@@ -136,16 +271,51 @@
       clearTimeout(timer);
       box.classList.remove("bc-alfred--hidden");
       span.hidden = true; form.hidden = false;
-      form.n.value = name(); form.n.focus();
+      form.n.value = name(); fillVoices(); form.n.focus();
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var v = form.n.value.replace(/[<>{}]/g, "").trim().slice(0, 30);
       store("bc-name", v);
+      if (form.v.value) store("bc-voice-name", form.v.value);
       form.hidden = true; span.hidden = false;
       texts(); say(); goldRain(30);
     });
     box.querySelector(".bc-alfred__rename").addEventListener("click", askName);
+
+    var vbtn = box.querySelector(".bc-alfred__voice");
+    function paintVoice() {
+      var on = voiceOn();
+      vbtn.textContent = on ? "🔊" : "🔇";
+      vbtn.title = on ? "Wyłącz głos Alfreda" : "Włącz głos Alfreda";
+      vbtn.setAttribute("aria-pressed", on);
+      if (!synth) { vbtn.hidden = true; }
+    }
+    vbtn.addEventListener("click", function () {
+      store("bc-voice", voiceOn() ? "0" : "1"); paintVoice();
+      if (voiceOn()) speak("Do usług, " + addr() + ". Od teraz będę mówił na głos.");
+      else if (synth) synth.cancel();
+    });
+    paintVoice();
+
+    function fillVoices() {
+      if (!synth) { form.v.hidden = true; return; }
+      var all = synth.getVoices(), pl = plVoices(), cur = pickVoice();
+      var list = pl.concat(all.filter(function (x) { return pl.indexOf(x) < 0; }));
+      form.v.innerHTML = "";
+      list.forEach(function (x) {
+        var o = document.createElement("option");
+        o.value = x.name; o.textContent = x.name + " (" + x.lang + ")";
+        if (cur && x.name === cur.name) o.selected = true;
+        form.v.appendChild(o);
+      });
+      if (!list.length) { var o = document.createElement("option"); o.textContent = "brak głosów w tej przeglądarce"; o.value = ""; form.v.appendChild(o); }
+    }
+    if (synth) synth.addEventListener("voiceschanged", function () { if (!form.hidden) fillVoices(); });
+    box.querySelector(".bc-alfred__test").addEventListener("click", function () {
+      if (form.v.value) store("bc-voice-name", form.v.value);
+      speak("Herbata podana, " + addr() + ". Złoto wypolerowane.", true);
+    });
     box.classList.add("bc-alfred--hidden");
     setTimeout(function () { if (store("bc-name") === null) askName(); else say(); }, 1500);
     setInterval(function () { if (!document.hidden) say(); }, 60000);
