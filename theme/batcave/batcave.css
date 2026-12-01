@@ -144,6 +144,19 @@ h1, .jenkins-app-bar h1 {
 }
 @keyframes bc-flap { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
 
+/* --- deszcz złota --- */
+.bc-coin, .bc-flake {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 0; will-change: transform;
+}
+.bc-coin {
+  background: url("/userContent/batcave/coin.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(245,197,66,.55));
+}
+.bc-flake {
+  background: radial-gradient(circle, #fffbe6 0%, #f5d77a 45%, rgba(212,175,55,0) 70%);
+  border-radius: 50%;
+}
+
 /* --- dymek Alfreda z żartami --- */
 .bc-alfred {
   position: fixed; right: 16px; bottom: 16px; z-index: 50;
@@ -192,5 +205,5 @@ h1, .jenkins-app-bar h1 {
 @media (max-width: 700px) { .bc-alfred__bubble { font-size: 1.05rem; padding: 14px 40px 14px 16px; } .bc-alfred__face { width: 72px; height: 72px; } }
 @media (prefers-reduced-motion: reduce) {
   .bc-bat, .bc-pow, .bc-alfred__bubble { animation: none !important; }
-  .bc-bat { display: none; }
+  .bc-bat, .bc-coin, .bc-flake { display: none; }
 }

@@ -29,7 +29,33 @@
     "WHAM! Rubiny posegregowane kolorami, szmaragdy alfabetycznie. Porządek w skarbcu to podstawa, paniczu Patryku.",
     "Kolejka pusta, executory wolne. Idealny moment, paniczu Patryku, żeby przejść się po jaskini i popodziwiać nasze bogactwo.",
     "Paniczu Patryku, kupiłem nowy odkurzacz do jaskini. Ze złota, oczywiście — stary nie pasował do wystroju.",
-    "Proszę się nie martwić awarią, paniczu Patryku. W najgorszym razie kupimy całe centrum danych. I bank obok, na wszelki wypadek."
+    "Proszę się nie martwić awarią, paniczu Patryku. W najgorszym razie kupimy całe centrum danych. I bank obok, na wszelki wypadek.",
+    "Paniczu Patryku, portfel panicza znowu się nie domyka. Zamówiłem większy. Ze skóry krokodyla, wypchany banknotami.",
+    "Święte odsetki! Konto panicza Patryka urosło przez noc bardziej niż kolejka buildów w poniedziałek.",
+    "Paniczu Patryku, złoto znów sypie się ze sklepienia. Rozłożyłem parasole — też pozłacane.",
+    "Księgowy zemdlał przy podsumowaniu roku, paniczu Patryku. Ocuciłem go sztabką. Delikatnie.",
+    "POW! Inflacja chciała zjeść oszczędności panicza Patryka. Udławiła się po pierwszym milionie.",
+    "Paniczu Patryku, zamówiłem nowe regały na pieniądze. Stare uginały się pod banknotami jak build pod ciężarem testów.",
+    "Kurs złota znowu w górę, paniczu Patryku. Policzyłem zysk z samej porannej kawy — wystarczy na drugą jaskinię.",
+    "Pozwoliłem sobie wymienić żarówki na złote, paniczu Patryku. Prąd płynie teraz z większą klasą.",
+    "Paniczu Patryku, skarbonka w kształcie świnki poprosiła o urlop. Przepracowana — za dużo monet na zmianę.",
+    "BAM! Sejf się nie zamyka, paniczu Patryku. Dokupiłem drugi sejf, żeby trzymać w nim nadwyżkę z pierwszego.",
+    "Banknoty wyprasowane, monety wypolerowane, diamenty odkurzone. Dzień jak co dzień w majątku panicza Patryka.",
+    "Paniczu Patryku, urząd skarbowy przysłał kwiaty. Napisali, że jest pan ich ulubionym klientem.",
+    "Złota rybka chciała spełnić trzy życzenia panicza Patryka. Odesłałem ją — panicz ma już wszystko. W trzech kopiach.",
+    "ZAP! Dwa executory wolne, trzy skarbce pełne. Proporcje idealne, paniczu Patryku.",
+    "Paniczu Patryku, pieniądze same się rozmnażają. Kazałem im robić to po cichu, żeby nie budzić nietoperzy.",
+    "Gotham ma Bank Centralny, paniczu Patryku. My mamy Bank Centralny w lewej kieszeni szlafroka panicza.",
+    "Kupiłem kalkulator, paniczu Patryku. Wyświetlacz okazał się za krótki na saldo panicza. Oddałem do reklamacji.",
+    "WHAM! Ktoś zgubił w jaskini milion. Sprawdziłem — to drobne z kieszeni panicza Patryka.",
+    "Paniczu Patryku, przelew przyszedł tak duży, że bank zadzwonił z gratulacjami i prośbą o pożyczkę.",
+    "Na śniadanie: jajka po benedyktyńsku, sok i garść dukatów do kontemplacji, paniczu Patryku.",
+    "Monety spadają w jaskini jak deszcz, paniczu Patryku. Prognoza na jutro: przelotne sztabki.",
+    "Paniczu Patryku, Kot przyszedł ukraść klejnoty. Zobaczyła ich ilość i zrezygnowała — nie miałaby gdzie ich zmieścić.",
+    "Policzyłem pieniądze panicza Patryka trzy razy. Za każdym razem wychodziło więcej. Chyba rosną od patrzenia.",
+    "KAPOW! Inwestycja w dobre wtyczki zwróciła się tysiąckrotnie, paniczu Patryku. Jak wszystko, czego panicz dotknie.",
+    "Paniczu Patryku, piwnica na wino zamieniła się w piwnicę na złoto. Wino przeniosłem do piwnicy na diamenty.",
+    "Moja pensja wypłacana jest w złotych monetach, paniczu Patryku. Dlatego zawsze się uśmiecham, nosząc tacę."
   ];
   var SOUNDS = ["POW!", "BAM!", "ZAP!", "KAPOW!", "BIFF!", "WHAM!", "ZOWIE!", "SOCK!", "BONK!"];
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -88,7 +114,7 @@
     }
     withFallback(box.querySelector(".bc-alfred__face"));
     box.querySelector(".bc-alfred__face").addEventListener("click", function () {
-      store("bc-alfred-hidden", "0"); say();
+      store("bc-alfred-hidden", "0"); say(); goldRain(40);
     });
     box.querySelector(".bc-alfred__close").addEventListener("click", function () {
       box.classList.add("bc-alfred--hidden"); store("bc-alfred-hidden", "1");
@@ -139,10 +165,41 @@
     }, true);
   }
 
+
+  /* 6. Deszcz złota: monety i drobinki sypią się w tle */
+  function goldRain(n) {
+    if (reduced || document.hidden) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    for (var k = 0; k < n; k++) (function (k) {
+      setTimeout(function () {
+        var coin = Math.random() < .55;
+        var el = document.createElement("div");
+        el.className = coin ? "bc-coin" : "bc-flake";
+        var size = coin ? 16 + Math.random() * 22 : 4 + Math.random() * 6;
+        el.style.width = el.style.height = size + "px";
+        document.body.appendChild(el);
+        var x = Math.random() * w, drift = (Math.random() - .5) * 160;
+        var spin = (Math.random() < .5 ? -1 : 1) * (360 + Math.random() * 720);
+        var a = el.animate([
+          { transform: "translate(" + x + "px,-50px) rotateY(0deg) rotate(0deg)", opacity: 0 },
+          { opacity: 1, offset: .08 },
+          { opacity: 1, offset: .85 },
+          { transform: "translate(" + (x + drift) + "px," + (h + 40) + "px) rotateY(" + spin + "deg) rotate(" + spin / 3 + "deg)", opacity: 0 }
+        ], { duration: 3200 + Math.random() * 3200, easing: "cubic-bezier(.35,.05,.65,1)" });
+        a.onfinish = function () { el.remove(); };
+      }, k * (60 + Math.random() * 90));
+    })(k);
+  }
+  function rainLoop() {
+    setTimeout(function () { goldRain(36); }, 2500);
+    setInterval(function () { if (Math.random() < .7) goldRain(20 + Math.floor(Math.random() * 25)); }, 30000);
+    setInterval(function () { if (!document.hidden) goldRain(3); }, 7000);   /* pojedyncze monety co chwilę */
+  }
+
   function init() {
     var hdr = document.getElementById("page-header");
     if (hdr) document.documentElement.style.setProperty("--bc-header-h", hdr.offsetHeight + "px");
-    brand(); texts(); alfred(); bats(); pow();
+    brand(); texts(); alfred(); bats(); pow(); rainLoop();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
