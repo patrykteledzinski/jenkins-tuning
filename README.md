@@ -1,0 +1,19 @@
+# Jenkins Tuning 🔧
+
+Repozytorium poświęcone optymalizacji i strojeniu Jenkinsa — wydajność, stabilność i dobre praktyki.
+
+## Cel projektu
+
+- Strojenie JVM (pamięć, GC) pod Jenkinsa
+- Konfiguracja executorów, agentów i kolejki buildów
+- Optymalizacja pipeline'ów (Jenkinsfile)
+- Porządki: rotacja buildów, czyszczenie workspace'ów, zarządzanie wtyczkami
+- Monitoring i diagnostyka (metryki, thread dumpy, logi)
+
+## Struktura
+
+> Struktura będzie rosła w trakcie prac.
+
+## Licencja
+
+MIT
