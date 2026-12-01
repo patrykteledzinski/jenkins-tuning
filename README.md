@@ -13,6 +13,7 @@ Repozytorium poświęcone optymalizacji i strojeniu Jenkinsa — wydajność, st
 ## Struktura
 
 - `systemd/` — drop-in z flagami JVM dla `jenkins.service`
+- `theme/` — motyw „Jaskinia” (Simple Theme): CSS, JS, grafiki SVG, `install.sh`
 - `docs/dziennik.md` — dziennik zmian i pomiarów (po polsku)
 
 ## Licencja

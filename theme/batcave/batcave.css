@@ -1,0 +1,196 @@
+/* ===== Jaskinia — motyw dla Jenkinsa (Simple Theme) ===== */
+:root, :root[data-theme], html[data-theme] {
+  --bc-gold: #d4af37;
+  --bc-gold-hi: #f5d77a;
+  --bc-gold-lo: #8a6512;
+  --bc-ink: #07070a;
+  --bc-stone: #131218;
+
+  --background: var(--bc-ink);
+  --text-color: #ece4c8;
+  --text-color-secondary: #a9996c;
+  --accent-color: var(--bc-gold);
+  --link-color: var(--bc-gold-hi);
+  --link-color--hover: #fff0b8;
+  --card-background: #15151b;
+  --card-border-color: rgba(212, 175, 55, .18);
+  --panel-border-color: rgba(212, 175, 55, .16);
+  --table-background: #121217;
+  --button-background: #1c1c23;
+  --button-background--hover: #26252d;
+  --button-background--active: #302d26;
+  --item-background--hover: rgba(212, 175, 55, .08);
+  --item-background--active: rgba(212, 175, 55, .14);
+  --input-border: rgba(212, 175, 55, .35);
+  --input-border-hover: var(--bc-gold);
+  --focus-input-border: var(--bc-gold-hi);
+  --focus-input-glow: rgba(245, 215, 122, .25);
+  --tabs-item-background--selected: rgba(212, 175, 55, .16);
+  --yellow: var(--bc-gold);
+}
+
+/* --- tło jaskini: stalaktyty u góry, poświata złota u dołu --- */
+html, body#jenkins {
+  background-color: var(--bc-ink) !important;
+}
+body#jenkins {
+  background-image:
+    url("/userContent/batcave/cave-top.svg"),
+    radial-gradient(ellipse 120% 60% at 50% 115%, rgba(212,175,55,.22), transparent 60%),
+    radial-gradient(ellipse 80% 70% at 50% 0%, #17151c 0%, transparent 70%),
+    linear-gradient(#0b0a0e, #050507);
+  background-repeat: repeat-x, no-repeat, no-repeat, no-repeat;
+  background-size: 520px 46px, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 var(--bc-header-h, 56px), 0 0, 0 0, 0 0;
+  background-attachment: scroll, fixed, fixed, fixed;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 150px;          /* miejsce na skarbiec pod stopką */
+}
+body#jenkins::after {               /* skarbiec */
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 150px;
+  background: url("/userContent/batcave/treasure.svg") center bottom / auto 100% repeat-x;
+  opacity: .55;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 -6px 24px rgba(245,197,66,.25));
+}
+#page-body, .page-footer { position: relative; z-index: 1; }
+
+/* --- nagłówek: czerń + złota listwa --- */
+#page-header.jenkins-header {
+  background: linear-gradient(180deg, #0e0d12 0%, #060608 100%) !important;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--bc-gold) 20%, var(--bc-gold-hi) 50%, var(--bc-gold) 80%, transparent) 1;
+  box-shadow: 0 6px 30px rgba(0,0,0,.8), 0 1px 18px rgba(212,175,55,.15);
+}
+
+/* --- Alfred zamiast domyślnego lokaja --- */
+.app-jenkins-logo { gap: .7rem; align-items: center; }
+.app-jenkins-logo #jenkins-head-icon {
+  width: 42px !important; height: 42px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 59% 28%;
+  border: 2px solid var(--bc-gold);
+  box-shadow: 0 0 0 3px rgba(0,0,0,.9), 0 0 16px rgba(245,215,122,.55);
+  background: #000;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.app-jenkins-logo:hover #jenkins-head-icon {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 0 0 3px #000, 0 0 26px rgba(245,215,122,.9);
+}
+.app-jenkins-logo .bc-brand { display: flex !important; flex-direction: column; line-height: 1.1; white-space: nowrap; }
+@media (max-width: 800px) { .app-jenkins-logo .bc-brand { display: none !important; } }
+.app-jenkins-logo .bc-brand b, .app-jenkins-logo .bc-brand small { display: block; }
+.app-jenkins-logo .bc-brand b {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem; letter-spacing: .02em;
+  background: linear-gradient(180deg, var(--bc-gold-hi), var(--bc-gold) 55%, var(--bc-gold-lo));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.app-jenkins-logo .bc-brand small {
+  font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-color-secondary);
+}
+
+/* --- panele, karty, tabele --- */
+#side-panel .task-link { border-radius: 8px; }
+#side-panel .task-link svg, #side-panel .task-icon-link svg { color: var(--bc-gold); }
+#side-panel .task-link:hover .task-link-text { color: var(--bc-gold-hi); }
+.jenkins-table, .jenkins-card, .jenkins-pane { box-shadow: 0 8px 24px rgba(0,0,0,.55); }
+.empty-state-block section { box-shadow: none !important; border: 0 !important; }
+.jenkins-table thead th { color: var(--bc-gold) !important; }
+
+h1, .jenkins-app-bar h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--bc-gold-hi);
+  text-shadow: 0 0 18px rgba(212,175,55,.35);
+}
+
+/* przyciski — kompaktowe */
+#page-body .jenkins-button:not(.jenkins-button--tertiary) {
+  min-height: 2rem; padding: .3rem .85rem; font-size: .85rem; border-radius: 7px;
+  border: 1px solid rgba(212,175,55,.22);
+}
+#page-body .jenkins-button:not(.jenkins-button--tertiary):hover { border-color: rgba(212,175,55,.55); }
+#page-body .jenkins-button svg { width: 1rem; height: 1rem; }
+.empty-state-block .content-block__link { padding: .7rem 1rem; min-height: 0; }
+.jenkins-alert .jenkins-button--primary { font-size: .8rem; }
+
+/* przyciski główne — złote sztabki */
+.jenkins-button--primary {
+  background: linear-gradient(180deg, #ffe7a1, var(--bc-gold) 55%, #9c7416) !important;
+  color: #1a1204 !important;
+  border: 1px solid #6b4c0c !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4);
+  box-shadow: 0 1px 6px rgba(212,175,55,.25);
+}
+.jenkins-button--primary:hover { filter: brightness(1.08); }
+
+/* stopka */
+.page-footer { background: transparent !important; border-top: 1px solid rgba(212,175,55,.2); }
+.bc-footer-note { color: var(--bc-gold); font-family: Georgia, serif; font-style: italic; }
+
+/* --- latające nietoperze --- */
+.bc-bat {
+  position: fixed; top: 0; left: 0; width: 46px; height: 20px;
+  background: url("/userContent/batcave/bat.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 2px rgba(212,175,55,.35));
+  pointer-events: none; z-index: 0; opacity: .7;
+  animation: bc-flap .18s ease-in-out infinite alternate;
+}
+@keyframes bc-flap { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
+
+/* --- dymek Alfreda z żartami --- */
+.bc-alfred {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  display: flex; align-items: center; gap: 12px; max-width: min(340px, calc(100vw - 32px));
+}
+.bc-alfred__face {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  object-fit: cover; object-position: 59% 28%;
+  border: 3px solid var(--bc-gold); background: #000; cursor: pointer;
+  box-shadow: 0 0 0 3px #000, 0 0 22px rgba(245,215,122,.6);
+}
+.bc-alfred__bubble {
+  position: relative; padding: 12px 34px 12px 14px; border-radius: 14px;
+  background: #fffbe9; color: #1b1406;
+  font: 500 .82rem/1.4 Georgia, "Times New Roman", serif;
+  border: 2px solid #1b1406; box-shadow: 4px 4px 0 var(--bc-gold);
+  animation: bc-pop .35s cubic-bezier(.2,1.6,.4,1);
+}
+.bc-alfred__bubble::after {
+  content: ""; position: absolute; right: -12px; top: 50%; margin-top: -8px;
+  border: 8px solid transparent; border-left: 12px solid #1b1406;
+}
+.bc-alfred__bubble b { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #8a6512; margin-bottom: 2px; }
+.bc-alfred__close {
+  position: absolute; top: 4px; right: 6px; border: 0; background: none;
+  color: #8a6512; font-size: 1.1rem; cursor: pointer; line-height: 1;
+}
+.bc-alfred--hidden .bc-alfred__bubble { display: none; }
+@keyframes bc-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --- komiksowe „POW!” --- */
+.bc-pow {
+  position: fixed; z-index: 9999; pointer-events: none;
+  font: 900 2.1rem/1 Impact, "Arial Black", sans-serif; letter-spacing: .04em;
+  color: #ffe14d; -webkit-text-stroke: 2px #b3122e; paint-order: stroke fill;
+  padding: 18px 26px; background: #b3122e;
+  clip-path: polygon(50% 0,61% 22%,86% 8%,78% 34%,100% 42%,80% 58%,94% 84%,66% 76%,54% 100%,42% 78%,14% 92%,22% 64%,0 52%,20% 38%,8% 12%,36% 24%);
+  animation: bc-pow .9s ease-out forwards;
+}
+@keyframes bc-pow {
+  0% { transform: translate(-50%,-50%) scale(.2) rotate(-18deg); opacity: 1; }
+  30% { transform: translate(-50%,-50%) scale(1.15) rotate(6deg); }
+  100% { transform: translate(-50%,-80%) scale(1) rotate(0); opacity: 0; }
+}
+
+@media (max-width: 700px) { .bc-alfred__bubble { font-size: .8rem; } .bc-alfred__face { width: 52px; height: 52px; } }
+@media (prefers-reduced-motion: reduce) {
+  .bc-bat, .bc-pow, .bc-alfred__bubble { animation: none !important; }
+  .bc-bat { display: none; }
+}
