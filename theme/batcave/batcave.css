@@ -185,6 +185,21 @@ h1, .jenkins-app-bar h1 {
   color: #8a6512; font-size: 2rem; cursor: pointer; line-height: 1;
 }
 .bc-alfred--hidden .bc-alfred__bubble { display: none; }
+.bc-alfred__rename {
+  position: absolute; bottom: 10px; right: 16px; border: 0; background: none;
+  color: #8a6512; font-size: 1.3rem; cursor: pointer; opacity: .55;
+}
+.bc-alfred__rename:hover { opacity: 1; }
+.bc-alfred__ask label { display: block; margin-bottom: 10px; }
+.bc-alfred__ask div { display: flex; gap: 10px; }
+.bc-alfred__ask input {
+  flex: 1; min-width: 0; font: inherit; padding: 6px 12px; border-radius: 10px;
+  border: 2px solid #1b1406; background: #fff; color: #1b1406;
+}
+.bc-alfred__ask button {
+  font: 700 1.1rem Georgia, serif; padding: 6px 16px; border-radius: 10px; cursor: pointer;
+  border: 2px solid #1b1406; background: linear-gradient(180deg, #ffe7a1, #d4af37 55%, #9c7416); color: #1b1406;
+}
 @keyframes bc-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* --- komiksowe „POW!” --- */
