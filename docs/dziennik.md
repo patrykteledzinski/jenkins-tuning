@@ -35,3 +35,19 @@
 sudo rm /etc/systemd/system/jenkins.service.d/tuning.conf
 sudo systemctl daemon-reload && sudo systemctl restart jenkins
 ```
+
+---
+
+# 03 — Aktualizacja bezpieczeństwa (2026-12-02)
+
+- Jenkins **2.580.1 → 2.580.3 LTS** (wydana 2026-11-25), WAR zweryfikowany sumą SHA-256
+- Wtyczki: 33 zaktualizowane (w tym Pipeline: Groovy, Script Security, Gradle — luki: sandbox bypass, XXE)
+- Po restarcie: 0 ostrzeżeń bezpieczeństwa (core i wtyczki), 0 oczekujących aktualizacji
+- Kopie: `/var/backups/jenkins/jenkins-2.580.1-*.war`, `/var/backups/jenkins/plugins-*.tgz`
+
+## Wycofanie
+```bash
+sudo cp /var/backups/jenkins/jenkins-2.580.1-*.war /opt/jenkins/jenkins.war
+sudo tar -C /var/lib/jenkins -xzf /var/backups/jenkins/plugins-*.tgz
+sudo systemctl restart jenkins
+```
