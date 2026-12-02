@@ -190,6 +190,13 @@ h1, .jenkins-app-bar h1 {
   color: #8a6512; font-size: 1.5rem; cursor: pointer; opacity: .55; line-height: 1;
 }
 .bc-alfred__rename:hover { opacity: 1; }
+.bc-alfred__status { display: block; margin-top: 10px; font-style: normal; font-size: 1rem; color: #8a6512; }
+.bc-alfred__status[hidden] { display: none; }
+.bc-alfred__status.click { color: #b3122e; font-weight: 700; cursor: pointer; animation: bc-pulse 1.2s ease-in-out infinite; }
+.bc-alfred__status.err { color: #b3122e; }
+.bc-alfred__status.wait::after { content: ""; display: inline-block; width: 1em; animation: bc-dots 1.2s steps(4) infinite; }
+@keyframes bc-pulse { 50% { opacity: .55; } }
+@keyframes bc-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
 .bc-alfred__voice {
   position: absolute; top: 12px; right: 52px; border: 0; background: none;
   font-size: 1.5rem; cursor: pointer; opacity: .7; line-height: 1;

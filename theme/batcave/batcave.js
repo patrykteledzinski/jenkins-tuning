@@ -189,16 +189,64 @@
   function usePiper() { var v = store("bc-voice-name"); return !v || v === "piper"; }
   function ttsUrl(text) { return TTS + encodeURIComponent(text.replace(/—/g, ",")); }
   function prefetch(text) { if (voiceOn() && usePiper()) { try { fetch(ttsUrl(text), { mode: "no-cors" }); } catch (e) {} } }
-  var audio = null, pending = null;
-  function hush() { if (audio) { audio.pause(); audio = null; } if (synth) synth.cancel(); }
+
+  /* Odtwarzanie przez Web Audio: AudioContext odblokowany pierwszym kliknięciem/klawiszem
+     na stronie pozwala potem grać bez kolejnych gestów (Brave, Safari, Chrome). */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null, src = null, pending = null, token = 0;
+  function status(msg, cls) {
+    var el = document.querySelector(".bc-alfred__status");
+    if (!el) return;
+    el.textContent = msg || ""; el.className = "bc-alfred__status" + (cls ? " " + cls : "");
+    el.hidden = !msg;
+  }
+  function unlocked() { return actx && actx.state === "running"; }
+  function unlock() {
+    if (!AC) return;
+    if (!actx) { try { actx = new AC(); } catch (e) { return; } }
+    if (actx.state !== "running") actx.resume().catch(function () {});
+    try {                                   /* cichy impuls — niektóre przeglądarki tego wymagają */
+      var b = actx.createBuffer(1, 1, 22050), s0 = actx.createBufferSource();
+      s0.buffer = b; s0.connect(actx.destination); s0.start(0);
+    } catch (e) {}
+  }
+  function hush() {
+    token++;
+    if (src) { try { src.stop(); } catch (e) {} src = null; }
+    if (synth) synth.cancel();
+    status("");
+  }
+  function playPiper(text) {
+    var my = ++token;
+    status("🎩 Alfred odchrząkuje…", "wait");
+    fetch(ttsUrl(text)).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      if (my !== token) return;
+      return actx.decodeAudioData(buf).then(function (audioBuf) {
+        if (my !== token) return;
+        if (!unlocked()) { pending = text; status("🔊 Kliknij w dymek, a Alfred przemówi", "click"); return; }
+        src = actx.createBufferSource(); src.buffer = audioBuf; src.connect(actx.destination);
+        src.onended = function () { if (my === token) status(""); };
+        src.start(0); status("🔊 Alfred mówi…", "talk");
+      });
+    }).catch(function (e) {
+      if (my === token) status("Alfred stracił głos (" + (e && e.message || "błąd") + ")", "err");
+    });
+  }
   function speak(text, force) {
     if (!voiceOn() && !force) return;
-    var ua = navigator.userActivation;
-    if (ua && !ua.hasBeenActive) { pending = text; return; }   /* przeglądarka wymaga kliknięcia */
     hush();
     if (usePiper()) {
-      audio = new Audio(ttsUrl(text));
-      audio.play().catch(function () { pending = text; });      /* autoplay zablokowany → po kliknięciu */
+      if (!AC) { status("Ta przeglądarka nie odtwarza dźwięku", "err"); return; }
+      if (!actx) { try { actx = new AC(); } catch (e) {} }
+      if (!unlocked()) {                       /* bez gestu: czekamy na pierwsze kliknięcie */
+        pending = text; status("🔊 Kliknij gdziekolwiek, a Alfred przemówi", "click");
+        prefetch(text);                         /* serwer w tym czasie przygotuje nagranie */
+        return;
+      }
+      playPiper(text);
       return;
     }
     if (!synth) return;
@@ -208,8 +256,11 @@
     u.pitch = .72; u.rate = .9; u.volume = 1;     /* niżej i wolniej: dystyngowany lokaj */
     synth.speak(u);
   }
-  ["pointerdown", "keydown"].forEach(function (ev) {
-    document.addEventListener(ev, function () { if (pending && voiceOn()) { var t = pending; pending = null; setTimeout(function () { speak(t); }, 50); } }, true);
+  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      unlock();
+      if (pending && voiceOn()) { var t = pending; pending = null; setTimeout(function () { speak(t); }, 60); }
+    }, true);
   });
   function withFallback(img) { img.onerror = function () { img.onerror = null; img.src = FALLBACK; }; img.src = PHOTO; }
 
@@ -250,14 +301,15 @@
     box.className = "bc-alfred";
     if (store("bc-alfred-hidden") === "1") box.classList.add("bc-alfred--hidden");
     box.innerHTML =
-      '<div class="bc-alfred__bubble" role="status" aria-live="polite"><b>Alfred mówi:</b><span></span><form class="bc-alfred__ask" hidden><label>Jak mam się do Pana zwracać? Proszę podać imię w wołaczu.</label><div><input name="n" maxlength="30" placeholder="np. Tomaszu" autocomplete="off"><button type="submit">Zapisz</button></div><label class="bc-alfred__vl">Głos Alfreda:</label><div><select name="v"></select><button type="button" class="bc-alfred__test">▶ Próba</button></div></form><button class="bc-alfred__rename" type="button" title="Zmień imię i głos" aria-label="Ustawienia Alfreda">✎</button><button class="bc-alfred__voice" type="button"></button>' +
+      '<div class="bc-alfred__bubble" role="status" aria-live="polite"><b>Alfred mówi:</b><span></span><i class="bc-alfred__status" hidden></i><form class="bc-alfred__ask" hidden><label>Jak mam się do Pana zwracać? Proszę podać imię w wołaczu.</label><div><input name="n" maxlength="30" placeholder="np. Tomaszu" autocomplete="off"><button type="submit">Zapisz</button></div><label class="bc-alfred__vl">Głos Alfreda:</label><div><select name="v"></select><button type="button" class="bc-alfred__test">▶ Próba</button></div></form><button class="bc-alfred__rename" type="button" title="Zmień imię i głos" aria-label="Ustawienia Alfreda">✎</button><button class="bc-alfred__voice" type="button"></button>' +
       '<button class="bc-alfred__close" type="button" aria-label="Schowaj dymek">×</button></div>' +
       '<img class="bc-alfred__face" alt="Alfred Pennyworth — kliknij po kolejny żart">';
     document.body.appendChild(box);
     var span = box.querySelector(".bc-alfred__bubble span");
     var bubble = box.querySelector(".bc-alfred__bubble");
     var last = -1;
-    var upcoming = -1;
+    var upcoming = parseInt(store("bc-next") || "-1", 10);
+    if (!(upcoming >= 0 && upcoming < JOKES.length)) upcoming = -1;
     function render(i) { return JOKES[i].replace(/\{N\}/g, name() ? " " + name() : ""); }
     function draw() { var i; do { i = Math.floor(Math.random() * JOKES.length); } while (i === last && JOKES.length > 1); return i; }
     function next() {
@@ -265,6 +317,7 @@
       last = i; span.textContent = JOKES[i].replace(/\{N\}/g, name() ? " " + name() : "");
       speak(span.textContent);
       upcoming = draw(); setTimeout(function () { prefetch(render(upcoming)); }, 4000);
+      try { store("bc-next", String(upcoming)); } catch (e) {}
       bubble.style.animation = "none"; void bubble.offsetWidth; bubble.style.animation = "";
     }
     withFallback(box.querySelector(".bc-alfred__face"));
