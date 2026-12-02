@@ -14,6 +14,7 @@ Repozytorium poświęcone optymalizacji i strojeniu Jenkinsa — wydajność, st
 
 - `systemd/` — drop-in z flagami JVM dla `jenkins.service`
 - `theme/` — motyw „Jaskinia” (Simple Theme): CSS, JS, grafiki SVG, `install.sh`
+- `tts/` — „Głos Alfreda”: serwer Piper TTS (pl_PL darkman), port 8146
 - `docs/dziennik.md` — dziennik zmian i pomiarów (po polsku)
 
 ## Licencja

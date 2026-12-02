@@ -1,0 +1,14 @@
+# Usługa użytkownika: ~/.config/systemd/user/glos-alfreda.service
+[Unit]
+Description=Głos Alfreda (Piper TTS dla motywu Jaskinia)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/apps/glos-alfreda
+ExecStart=%h/apps/glos-alfreda/.venv/bin/python %h/apps/glos-alfreda/alfred_tts.py
+Restart=on-failure
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=default.target

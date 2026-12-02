@@ -169,7 +169,7 @@ h1, .jenkins-app-bar h1 {
   box-shadow: 0 0 0 5px #000, 0 0 36px rgba(245,215,122,.6);
 }
 .bc-alfred__bubble {
-  position: relative; padding: 22px 60px 34px 26px; border-radius: 24px;
+  position: relative; padding: 22px 60px 22px 26px; border-radius: 24px;
   background: #fffbe9; color: #1b1406;
   font: 500 1.6rem/1.4 Georgia, "Times New Roman", serif;
   border: 3px solid #1b1406; box-shadow: 8px 8px 0 var(--bc-gold);
@@ -186,13 +186,13 @@ h1, .jenkins-app-bar h1 {
 }
 .bc-alfred--hidden .bc-alfred__bubble { display: none; }
 .bc-alfred__rename {
-  position: absolute; bottom: 10px; right: 16px; border: 0; background: none;
-  color: #8a6512; font-size: 1.3rem; cursor: pointer; opacity: .55;
+  position: absolute; top: 12px; right: 92px; border: 0; background: none;
+  color: #8a6512; font-size: 1.5rem; cursor: pointer; opacity: .55; line-height: 1;
 }
 .bc-alfred__rename:hover { opacity: 1; }
 .bc-alfred__voice {
-  position: absolute; bottom: 8px; right: 48px; border: 0; background: none;
-  font-size: 1.3rem; cursor: pointer; opacity: .7; line-height: 1;
+  position: absolute; top: 12px; right: 52px; border: 0; background: none;
+  font-size: 1.5rem; cursor: pointer; opacity: .7; line-height: 1;
 }
 .bc-alfred__voice:hover, .bc-alfred__voice[aria-pressed="true"] { opacity: 1; }
 .bc-alfred__ask .bc-alfred__vl { margin: 14px 0 8px; }

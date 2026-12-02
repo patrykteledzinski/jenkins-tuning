@@ -41,7 +41,7 @@
     "Paniczu{N}, skarbonka w kształcie świnki poprosiła o urlop. Przepracowana — za dużo monet na zmianę.",
     "BAM! Sejf się nie zamyka, paniczu{N}. Dokupiłem drugi sejf, żeby trzymać w nim nadwyżkę z pierwszego.",
     "Banknoty wyprasowane, monety wypolerowane, diamenty odkurzone. Dzień jak co dzień w majątku panicza.",
-    "Paniczu{N}, urząd skarbowy przysłał kwiaty. Napisali, że jest pan ich ulubionym klientem.",
+    "Paniczu{N}, urząd skarbowy przysłał kwiaty. Napisali, że jest Pan ich ulubionym klientem.",
     "Złota rybka chciała spełnić trzy życzenia panicza. Odesłałem ją — panicz ma już wszystko. W trzech kopiach.",
     "ZAP! Dwa executory wolne, trzy skarbce pełne. Proporcje idealne, paniczu{N}.",
     "Paniczu{N}, pieniądze same się rozmnażają. Kazałem im robić to po cichu, żeby nie budzić nietoperzy.",
@@ -81,7 +81,7 @@
     "Człowiek-Zagadka ukrył zagadkę w naszym Jenkinsfile, paniczu{N}. Odpowiedź brzmiała: bogactwo. Jak zawsze.",
     "Dwie Twarze zapytał, która strona monety jest lepsza, paniczu{N}. Odpowiedziałem: obie, jeśli są ze złota.",
     "Złoczyńcy z całego Gotham złożyli się na wspólny skok, paniczu{N}. Zebrali tyle, ile panicz wydaje na herbatę.",
-    "POW! Kolejny milion na koncie, paniczu{N}! Wybaczy pan, że wykrzyknąłem — to z radości.",
+    "POW! Kolejny milion na koncie, paniczu{N}! Wybaczy Pan, że wykrzyknąłem — to z radości.",
     "BAM! Skrzynia ze złotem spadła mi na stopę, paniczu{N}. Nie bolało. Bogactwo nie boli.",
     "KAPOW! Monety same wskoczyły do skarbonki, paniczu{N}. Wiedzą, gdzie jest ich miejsce.",
     "ZOWIE! Inwestycja panicza wystrzeliła w górę jak Batsygnał nad Gotham.",
@@ -104,7 +104,7 @@
     "Paniczu{N}, zamontowałem w jaskini schody ruchome ze złota. Bo windą jeździ się dziś zbyt pospolicie.",
     "Bat-komputer zapytał, czy może dostać podwyżkę, paniczu{N}. Dałem mu dodatkowy gigabajt i złotą obudowę.",
     "Wodospad w jaskini płynie dziś szczególnie ładnie, paniczu{N}. To pewnie od monet wrzucanych na szczęście.",
-    "Paniczu{N}, pod jaskinią odkryłem drugą jaskinię. Też pełną złota. Chyba odziedziczył pan po kimś jaskinię.",
+    "Paniczu{N}, pod jaskinią odkryłem drugą jaskinię. Też pełną złota. Chyba odziedziczył Pan po kimś jaskinię.",
     "Batmobil przejechał po kałuży i ochlapał ulicę monetami, paniczu{N}. Mieszkańcy Gotham dziękują.",
     "Bat-radar wykrył skarb w promieniu trzech kilometrów, paniczu{N}. To ten, na którym właśnie stoimy.",
     "Build zielony, paniczu{N}! Zielony jak dolary. Przypadek? Nie sądzę.",
@@ -134,7 +134,7 @@
     "Paniczu{N}, ogrodnik pyta, czy przyciąć złote drzewko. Ma już dukaty zamiast liści.",
     "Szofer przyprowadził limuzynę, paniczu{N}. Bagażnik pełny złota — na wypadek nagłego zakupu.",
     "Paniczu{N}, wypolerowałem sztućce, monety i panicza buty. W butach też odbija się złoto.",
-    "Mam dziś wolny wieczór, paniczu{N}. Spędzę go na liczeniu pańskich pieniędzy. To moje hobby.",
+    "Mam dziś wolny wieczór, paniczu{N}. Spędzę go na liczeniu Pańskich pieniędzy. To moje hobby.",
     "Paniczu{N}, odebrałem pocztę. Trzy listy z banków, dwa z prośbą o radę, jeden z prośbą o pożyczkę.",
     "Zakupy zrobione, paniczu{N}. Sprzedawca zemdlał przy płaceniu. Ocuciłem go dukatem.",
     "Paniczu{N}, wymieniłem dzwonki w dworze na złote. Teraz każdy gość brzmi jak bankier.",
@@ -185,12 +185,23 @@
         || pl.find(function (x) { return /google/i.test(x.name); })
         || pl[0] || null;
   }
-  var pending = null;
+  var TTS = location.protocol + "//" + location.hostname + ":8146/tts?text=";
+  function usePiper() { var v = store("bc-voice-name"); return !v || v === "piper"; }
+  function ttsUrl(text) { return TTS + encodeURIComponent(text.replace(/—/g, ",")); }
+  function prefetch(text) { if (voiceOn() && usePiper()) { try { fetch(ttsUrl(text), { mode: "no-cors" }); } catch (e) {} } }
+  var audio = null, pending = null;
+  function hush() { if (audio) { audio.pause(); audio = null; } if (synth) synth.cancel(); }
   function speak(text, force) {
-    if (!synth || (!voiceOn() && !force)) return;
+    if (!voiceOn() && !force) return;
     var ua = navigator.userActivation;
     if (ua && !ua.hasBeenActive) { pending = text; return; }   /* przeglądarka wymaga kliknięcia */
-    synth.cancel();
+    hush();
+    if (usePiper()) {
+      audio = new Audio(ttsUrl(text));
+      audio.play().catch(function () { pending = text; });      /* autoplay zablokowany → po kliknięciu */
+      return;
+    }
+    if (!synth) return;
     var u = new SpeechSynthesisUtterance(text.replace(/—/g, ","));
     var v = pickVoice(); if (v) u.voice = v;
     u.lang = (v && v.lang) || "pl-PL";
@@ -239,17 +250,21 @@
     box.className = "bc-alfred";
     if (store("bc-alfred-hidden") === "1") box.classList.add("bc-alfred--hidden");
     box.innerHTML =
-      '<div class="bc-alfred__bubble" role="status" aria-live="polite"><b>Alfred mówi:</b><span></span><form class="bc-alfred__ask" hidden><label>Jak mam się do pana zwracać? Proszę podać imię w wołaczu.</label><div><input name="n" maxlength="30" placeholder="np. Tomaszu" autocomplete="off"><button type="submit">Zapisz</button></div><label class="bc-alfred__vl">Głos Alfreda:</label><div><select name="v"></select><button type="button" class="bc-alfred__test">▶ Próba</button></div></form><button class="bc-alfred__rename" type="button" title="Zmień imię i głos" aria-label="Ustawienia Alfreda">✎</button><button class="bc-alfred__voice" type="button"></button>' +
+      '<div class="bc-alfred__bubble" role="status" aria-live="polite"><b>Alfred mówi:</b><span></span><form class="bc-alfred__ask" hidden><label>Jak mam się do Pana zwracać? Proszę podać imię w wołaczu.</label><div><input name="n" maxlength="30" placeholder="np. Tomaszu" autocomplete="off"><button type="submit">Zapisz</button></div><label class="bc-alfred__vl">Głos Alfreda:</label><div><select name="v"></select><button type="button" class="bc-alfred__test">▶ Próba</button></div></form><button class="bc-alfred__rename" type="button" title="Zmień imię i głos" aria-label="Ustawienia Alfreda">✎</button><button class="bc-alfred__voice" type="button"></button>' +
       '<button class="bc-alfred__close" type="button" aria-label="Schowaj dymek">×</button></div>' +
       '<img class="bc-alfred__face" alt="Alfred Pennyworth — kliknij po kolejny żart">';
     document.body.appendChild(box);
     var span = box.querySelector(".bc-alfred__bubble span");
     var bubble = box.querySelector(".bc-alfred__bubble");
     var last = -1;
+    var upcoming = -1;
+    function render(i) { return JOKES[i].replace(/\{N\}/g, name() ? " " + name() : ""); }
+    function draw() { var i; do { i = Math.floor(Math.random() * JOKES.length); } while (i === last && JOKES.length > 1); return i; }
     function next() {
-      var i; do { i = Math.floor(Math.random() * JOKES.length); } while (i === last && JOKES.length > 1);
+      var i = upcoming >= 0 && upcoming !== last ? upcoming : draw();
       last = i; span.textContent = JOKES[i].replace(/\{N\}/g, name() ? " " + name() : "");
       speak(span.textContent);
+      upcoming = draw(); setTimeout(function () { prefetch(render(upcoming)); }, 4000);
       bubble.style.animation = "none"; void bubble.offsetWidth; bubble.style.animation = "";
     }
     withFallback(box.querySelector(".bc-alfred__face"));
@@ -257,7 +272,7 @@
       store("bc-alfred-hidden", "0"); say(); goldRain(40);
     });
     box.querySelector(".bc-alfred__close").addEventListener("click", function () {
-      box.classList.add("bc-alfred--hidden"); store("bc-alfred-hidden", "1"); if (synth) synth.cancel();
+      box.classList.add("bc-alfred--hidden"); store("bc-alfred-hidden", "1"); hush();
     });
     var timer;
     function say() {
@@ -289,27 +304,27 @@
       vbtn.textContent = on ? "🔊" : "🔇";
       vbtn.title = on ? "Wyłącz głos Alfreda" : "Włącz głos Alfreda";
       vbtn.setAttribute("aria-pressed", on);
-      if (!synth) { vbtn.hidden = true; }
     }
     vbtn.addEventListener("click", function () {
       store("bc-voice", voiceOn() ? "0" : "1"); paintVoice();
       if (voiceOn()) speak("Do usług, " + addr() + ". Od teraz będę mówił na głos.");
-      else if (synth) synth.cancel();
+      else hush();
     });
     paintVoice();
 
     function fillVoices() {
-      if (!synth) { form.v.hidden = true; return; }
-      var all = synth.getVoices(), pl = plVoices(), cur = pickVoice();
+      var all = synth ? synth.getVoices() : [], pl = plVoices(), cur = usePiper() ? null : pickVoice();
       var list = pl.concat(all.filter(function (x) { return pl.indexOf(x) < 0; }));
       form.v.innerHTML = "";
+      var po = document.createElement("option");
+      po.value = "piper"; po.textContent = "🎩 Alfred — Piper, serwer (polecany)"; po.selected = usePiper();
+      form.v.appendChild(po);
       list.forEach(function (x) {
         var o = document.createElement("option");
         o.value = x.name; o.textContent = x.name + " (" + x.lang + ")";
         if (cur && x.name === cur.name) o.selected = true;
         form.v.appendChild(o);
       });
-      if (!list.length) { var o = document.createElement("option"); o.textContent = "brak głosów w tej przeglądarce"; o.value = ""; form.v.appendChild(o); }
     }
     if (synth) synth.addEventListener("voiceschanged", function () { if (!form.hidden) fillVoices(); });
     box.querySelector(".bc-alfred__test").addEventListener("click", function () {

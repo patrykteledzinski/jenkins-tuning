@@ -4,3 +4,5 @@
 .vscode/
 theme/batcave/alfred.jpg
 *.jpg
+tts/cache/
+tts/voices/
